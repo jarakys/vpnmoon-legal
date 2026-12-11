@@ -12,7 +12,7 @@
   <div class="moon">🌙</div>
   <h1>VPNMoon Privacy Policy</h1>
   <p class="sub">Private by design: no account, no browsing logs, nothing to sell.</p>
-  <p class="updated">Last updated: July 15, 2026</p>
+  <p class="updated">Last updated: December 11, 2026</p>
 </header>
 
 <div class="card">
@@ -32,8 +32,15 @@
 
 <h2>2. Data we collect, and why</h2>
 <ul>
-  <li><strong>Anonymous device identifiers</strong> (Apple App Attest key, Apple DeviceCheck token, a random installation UUID). Used solely to authenticate genuine devices, enforce the free-tier weekly time limit, and prevent abuse. They contain no personal information and cannot identify you as a person.</li>
-  <li><strong>Subscription status</strong> (purchase receipts processed by Apple and our payment processor RevenueCat). Used solely to unlock Premium. Payment details are handled by Apple; we never see your payment information.</li>
+  <li><strong>Anonymous device identifiers</strong>: a random installation UUID, plus a platform
+  integrity check (on iPhone and iPad: an Apple App Attest key and a DeviceCheck token; on Android: a
+  Google Play Integrity verdict). Used solely to authenticate genuine devices, enforce the free-tier
+  weekly time limit, and prevent abuse. They contain no personal information and cannot identify you as a
+  person. On Android the installation UUID is also kept in Google Block Store, so it survives reinstalling
+  the app on the same Google account.</li>
+  <li><strong>Subscription status</strong> (purchase records processed by Apple or Google Play and our
+  payment processor RevenueCat). Used solely to unlock Premium. Payment details are handled by Apple or
+  Google; we never see your payment information.</li>
   <li><strong>Aggregate connection time</strong> (seconds connected per week, per anonymous identifier). Used solely to enforce the free-tier limit.</li>
   <li><strong>Crash reports and performance diagnostics</strong> (via Sentry and Firebase). Not linked to your identity. Used solely to fix bugs.</li>
   <li><strong>Basic usage analytics</strong> (e.g. which screens are opened; via Firebase Analytics). Not linked to your identity. Used solely to improve the app.</li>
@@ -42,15 +49,26 @@
 <h2>3. Our commitment</h2>
 <p><strong>We do not sell, use, or disclose your data to any third parties for any purpose.</strong>
 The limited technical data listed above is processed only by infrastructure providers acting on
-our instructions (Apple, RevenueCat, Sentry, Google Firebase) to operate the service, and by no
+our instructions (Apple, Google, RevenueCat, Sentry, Google Firebase) to operate the service, and by no
 one else. We do not use your data for advertising, profiling, or any purpose other than running
 VPNMoon.</p>
 
 <h2>4. DNS filtering</h2>
-<p>While connected, DNS queries are resolved through a filtering resolver (AdGuard DNS) to
-protect your device from tracking and malicious domains. We do not receive or store your DNS
-queries. AdGuard DNS processes queries under its own
-<a href="https://adguard-dns.io/en/privacy.html">privacy policy</a>.</p>
+<p>While connected, DNS queries are resolved through a filtering resolver. We do not receive or
+store your DNS queries.</p>
+<ul>
+  <li>iPhone and iPad: AdGuard DNS, which blocks tracking and malicious domains, under its own
+  <a href="https://adguard-dns.io/en/privacy.html">privacy policy</a>.</li>
+  <li>Android: Cloudflare 1.1.1.2, which blocks malware domains (1.1.1.3 when you turn on the family
+  filter, which also blocks adult content), under Cloudflare's
+  <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">resolver privacy policy</a>.</li>
+</ul>
+
+<h2>4a. Network check</h2>
+<p>The network check analyses your current Wi-Fi on your device. To show it, the app reads the Wi-Fi
+name (on Android this needs the location permission, which is used for nothing else and never sent
+anywhere) and asks a public service (api64.ipify.org) for your visible IP address, which is
+displayed to you and not stored by us.</p>
 
 <h2>5. The in-app private browser</h2>
 <p>The built-in browser runs entirely on your device, uses ephemeral (non-persistent) storage,
